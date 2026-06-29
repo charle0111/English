@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神奇樹屋：恐龍谷歷險記 - 互動式英文有聲閱讀器</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Outfit:wght@400;600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-forest">
+    <!-- 背景樹葉飄落特效 -->
+    <div id="leaves-container"></div>
+
+    <!-- ================= 封面頁 ================= -->
+    <main id="cover-page" class="active">
+        <div class="cover-container">
+            <div class="cover-header">
+                <div class="badge-title">Magic Tree House #1</div>
+                <h1 class="main-title">Dinosaurs Before Dark</h1>
+                <h2 class="sub-title">神奇樹屋：恐龍谷歷險記</h2>
+                <p class="author-tag">By Mary Pope Osborne</p>
+            </div>
+
+            <div class="cover-art-container">
+                <!-- 裝飾性恐龍與樹屋插圖卡片 -->
+                <div class="magic-card">
+                    <div class="card-glow"></div>
+                    <div class="card-content">
+                        <span class="dino-emoji">🦕</span>
+                        <div class="pulse-ring"></div>
+                        <span class="tree-emoji">🏡</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cover-action">
+                <button id="btn-start" class="btn btn-primary btn-large">
+                    <span>開始神奇之旅 ✨</span>
+                </button>
+            </div>
+
+            <!-- 章節進度網格 -->
+            <section class="chapters-section">
+                <h3>📖 冒險關卡選擇</h3>
+                <div id="chapters-grid" class="chapters-grid">
+                    <!-- Chapters will be injected by JS -->
+                </div>
+            </section>
+
+            <!-- 徽章牆展示 -->
+            <section class="badges-section">
+                <h3>🏆 我的恐龍徽章牆</h3>
+                <div id="badge-gallery" class="badge-gallery">
+                    <!-- Badges will be injected by JS -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ================= 閱讀頁 ================= -->
+    <main id="reader-page">
+        <!-- 閱讀器頂部導覽列 -->
+        <header class="reader-header">
+            <button id="btn-back" class="btn btn-icon" title="返回封面">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                <span>返回</span>
+            </button>
+            
+            <h2 id="current-chapter-title">Chapter 1: Into the Woods</h2>
+            
+            <div class="reader-settings">
+                <!-- 主題切換 -->
+                <div class="control-group">
+                    <button class="btn btn-sm btn-theme" data-theme="forest" title="森林綠">🌲</button>
+                    <button class="btn btn-sm btn-theme" data-theme="sunset" title="落日橘">🌅</button>
+                    <button class="btn btn-sm btn-theme" data-theme="night" title="星空夜">🌌</button>
+                </div>
+                <!-- 字體縮放 -->
+                <div class="control-group">
+                    <button id="btn-zoom-out" class="btn btn-sm" title="縮小字體">A-</button>
+                    <button id="btn-zoom-in" class="btn btn-sm" title="放大字體">A+</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 閱讀進度條 -->
+        <div class="progress-bar-container">
+            <div id="reader-progress" class="progress-bar-fill"></div>
+        </div>
+
+        <!-- 故事內文顯示區 -->
+        <article id="story-content" class="story-content">
+            <!-- Text will be injected by JS, sentences will be wrapped in spans -->
+        </article>
+
+        <!-- 底部語音控制導覽列 -->
+        <footer class="reader-footer">
+            <div class="narrator-panel">
+                <div class="narrator-info">
+                    <span class="narrator-icon">🎙️</span>
+                    <span>語音導讀</span>
+                </div>
+                
+                <div class="narrator-controls">
+                    <!-- 播放/暫停 -->
+                    <button id="btn-play-pause" class="btn btn-circle" title="播放/暫停">
+                        <svg id="svg-play" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+                        <svg id="svg-pause" class="hidden" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    </button>
+                    <!-- 停止 -->
+                    <button id="btn-stop" class="btn btn-circle btn-secondary" title="停止">
+                        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6 6h12v12H6z"/></svg>
+                    </button>
+                </div>
+
+                <!-- 朗讀速度 -->
+                <div class="speed-control">
+                    <label for="speed-select">速度：</label>
+                    <select id="speed-select" class="speed-select">
+                        <option value="0.7">0.7x (慢)</option>
+                        <option value="0.85">0.85x</option>
+                        <option value="1.0" selected>1.0x (正常)</option>
+                        <option value="1.15">1.15x</option>
+                        <option value="1.3">1.3x (快)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- 下一關按鈕（章節末尾觸發） -->
+            <div class="navigation-panel">
+                <button id="btn-trigger-quiz" class="btn btn-accent btn-large hidden">
+                    <span>挑戰關卡，孵化恐龍蛋！🥚</span>
+                </button>
+                <button id="btn-next-chapter" class="btn btn-primary btn-large hidden">
+                    <span>前進下一章 ➔</span>
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ================= 單字點擊翻譯氣泡浮窗 ================= -->
+    <div id="word-tooltip" class="tooltip hidden">
+        <div class="tooltip-arrow"></div>
+        <div class="tooltip-header">
+            <strong id="tooltip-word">Word</strong>
+            <button id="btn-tooltip-tts" class="btn btn-sm btn-icon" title="朗讀單字">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            </button>
+            <span id="tooltip-translation" class="tooltip-translation">翻譯</span>
+        </div>
+        <div class="tooltip-body">
+            <p id="tooltip-definition" class="tooltip-definition">定義載入中...</p>
+            <p id="tooltip-example" class="tooltip-example">"例句載入中..."</p>
+        </div>
+        <div class="tooltip-footer">
+            <button id="btn-close-tooltip" class="btn btn-sm btn-text">關閉</button>
+        </div>
+    </div>
+
+    <!-- ================= 測驗與孵蛋 Modal ================= -->
+    <div id="quiz-modal" class="modal-overlay">
+        <div class="modal-card">
+            <!-- 關閉按鈕 -->
+            <button id="btn-close-quiz" class="btn-close-modal">×</button>
+            
+            <div class="quiz-progress-text">章節挑戰進度</div>
+            
+            <div id="quiz-question-container">
+                <h3 id="quiz-question" class="quiz-question">Question text here?</h3>
+                
+                <div id="quiz-options" class="quiz-options">
+                    <!-- Options injected by JS -->
+                </div>
+            </div>
+
+            <!-- 恐龍蛋互動區 -->
+            <div class="dino-egg-container">
+                <!-- 答對時的煙火/亮光效果 -->
+                <div class="confetti-container" id="confetti"></div>
+                
+                <div id="dino-egg" class="dino-egg">
+                    <!-- 恐龍蛋圖案（SVG） -->
+                    <svg viewBox="0 0 100 130" width="120" height="150" class="egg-svg">
+                        <!-- 蛋殼底層 -->
+                        <path id="egg-shell" d="M 50 10 C 20 10, 10 60, 10 90 C 10 120, 90 120, 90 90 C 90 60, 80 10, 50 10 Z" fill="url(#eggGradient)" stroke="#8e7355" stroke-width="3"/>
+                        <!-- 斑點 -->
+                        <circle cx="35" cy="50" r="6" fill="#7ba382"/>
+                        <circle cx="65" cy="65" r="8" fill="#7ba382"/>
+                        <circle cx="45" cy="85" r="5" fill="#7ba382"/>
+                        <circle cx="28" cy="80" r="7" fill="#7ba382"/>
+                        <circle cx="60" cy="40" r="4" fill="#7ba382"/>
+                        <!-- 裂紋（初始隱藏，答對後顯示） -->
+                        <path id="egg-crack" class="hidden" d="M 50 10 Q 55 35, 45 60 T 55 90" stroke="#5d4327" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        
+                        <!-- 定義漸層 -->
+                        <defs>
+                            <radialGradient id="eggGradient" cx="40%" cy="40%" r="60%">
+                                <stop offset="0%" stop-color="#fffce8"/>
+                                <stop offset="60%" stop-color="#f5eba9"/>
+                                <stop offset="100%" stop-color="#d4c379"/>
+                            </radialGradient>
+                        </defs>
+                    </svg>
+
+                    <!-- 孵出的小恐龍（初始隱藏） -->
+                    <div id="hatched-dino" class="hatched-dino hidden">🦖</div>
+                </div>
+                
+                <!-- 蛋狀態說明文字 -->
+                <div id="egg-status-text" class="egg-status-text">答對問題，恐龍蛋就會孵化喔！🥚</div>
+            </div>
+
+            <!-- 測驗解釋與下一章按鈕 -->
+            <div id="quiz-feedback-panel" class="quiz-feedback-panel hidden">
+                <div class="feedback-badge">🎉 挑戰成功！</div>
+                <p id="quiz-explanation" class="quiz-explanation">這裡會顯示題目解析。</p>
+                <button id="btn-quiz-continue" class="btn btn-primary btn-large">
+                    <span>領取徽章並前進下一章 ➔</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 句子解析 Modal ================= -->
+    <div id="sentence-helper-modal" class="modal-overlay">
+        <div class="modal-card sentence-helper-card">
+            <button id="btn-close-helper" class="btn-close-modal">×</button>
+            
+            <div class="helper-header">
+                <span class="helper-icon">💡</span>
+                <h3>神奇句型解析書</h3>
+            </div>
+            
+            <div class="helper-section original-section">
+                <h4>英文原句 (Original Sentence)</h4>
+                <div class="helper-text-container">
+                    <p id="helper-original" class="helper-original">Loading sentence...</p>
+                    <button id="btn-helper-speak" class="btn btn-sm btn-icon" title="播放發音">
+                        🔊
+                    </button>
+                </div>
+            </div>
+            
+            <div class="helper-section translation-section">
+                <h4>中文翻譯 (Chinese Translation)</h4>
+                <div id="helper-translation-loading" class="spinner-inline hidden">翻譯加載中... 🔄</div>
+                <p id="helper-translation" class="helper-translation">Loading translation...</p>
+            </div>
+            
+            <div class="helper-section vocabulary-section">
+                <h4>重要單字 (Key Vocabulary)</h4>
+                <div id="helper-vocab-list" class="helper-vocab-list">
+                    <!-- Vocab cards injected by JS -->
+                </div>
+            </div>
+            
+            <div class="helper-section grammar-section">
+                <h4>文法小教室 (Grammar Notes)</h4>
+                <div id="helper-grammar-list" class="helper-grammar-list">
+                    <!-- Grammar notes injected by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 載入資料與控制邏輯 -->
+    <script src="chapters.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
